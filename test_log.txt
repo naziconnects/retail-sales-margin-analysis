@@ -1,0 +1,25 @@
+[PASS] V1 Normal: Jan 2026 Office, workbook vs independent pandas
+  input:    retail-sales-raw.csv
+  expected: net_sales=40500.00; gross_profit=14483.11
+  observed: net_sales=40500.00; gross_profit=14483.11
+
+[PASS] V2 Empty input (header only)
+  input:    synthetic_empty.csv
+  expected: ERROR: input has no data rows; no workbook created
+  observed: ERROR: input has no data rows; no workbook created
+
+[PASS] V3 Constraint violations are excluded
+  input:    synthetic_bad.csv
+  expected: Valid | invalid date | not positive | missing price | bad return flag | duplicate
+  observed: Valid | invalid date | not positive | missing price | bad return flag | duplicate
+
+[PASS] V4 Zero net sales gives N/A margin
+  input:    synthetic_allreturned.csv
+  expected: net_sales=0; margin=N/A
+  observed: net_sales=0; margin=N/A
+
+[PASS] V5 Row and total reconciliation
+  input:    retail-sales-raw.csv
+  expected: PASS, PASS, PASS
+  observed: PASS, PASS, PASS
+

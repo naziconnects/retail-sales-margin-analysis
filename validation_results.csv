@@ -1,0 +1,6 @@
+case_id,case,input,expected,observed,status,evidence
+V1,"Normal: Jan 2026 Office, workbook vs independent pandas",retail-sales-raw.csv,net_sales=40500.00; gross_profit=14483.11,net_sales=40500.00; gross_profit=14483.11,PASS,Month_Category sheet; run_tests.py
+V2,Empty input (header only),synthetic_empty.csv,ERROR: input has no data rows; no workbook created,ERROR: input has no data rows; no workbook created,PASS,test_log.txt
+V3,Constraint violations are excluded,synthetic_bad.csv,Valid | invalid date | not positive | missing price | bad return flag | duplicate,Valid | invalid date | not positive | missing price | bad return flag | duplicate,PASS,Clean_Data status column
+V4,Zero net sales gives N/A margin,synthetic_allreturned.csv,net_sales=0; margin=N/A,net_sales=0; margin=N/A,PASS,Month_Category sheet
+V5,Row and total reconciliation,retail-sales-raw.csv,"PASS, PASS, PASS","PASS, PASS, PASS",PASS,Summary sheet checks
